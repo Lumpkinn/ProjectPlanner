@@ -35,3 +35,43 @@ public class SketchPad extends JPanel
      
      
 }
+
+//This class makes a custom JPanel that will let the user sketch some stuff!
+
+class JSketchPane
+{    
+     //Constructor
+     public JSketchPane()
+     {}
+
+     private createPanel()
+     {
+          //Setting up everything for the panel
+          JPanel Sketch = new JPanel();
+          Sketch.setBorder(BorderFactory.createBevelBorder(BevelBorder.RAISED));
+          Sketch.addMouseListener(new MouseAdapter()
+          {
+               public void mousePressed(MouseEvent m)
+               {
+                    //Code for detecting when the mouse is pressed goes here
+                    //*Check for left and right click, one for drawing, one for erasing. */
+               }
+               public void mouseReleased(MouseEvent m)
+               {
+                    //Stop drawing
+               }
+          });
+          Sketch.addMouseMotionListener(new MouseMotionAdapter() {
+               public void mouseDragged(MouseEvent m)
+               {
+                    //For dragging the mouse.
+               }
+               
+          });
+          // ??? Fix this later
+          this.setContentPane(Sketch);
+          this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+          
+
+     }
+}

@@ -1,6 +1,6 @@
 import java.awt.event.*;
 import javax.swing.*;
-//TODO: Get Checkboxes to show up properly!
+//TODO: Center the title
 public class Checklist extends JPanel
 {
 
@@ -22,7 +22,6 @@ public class Checklist extends JPanel
                {
                     JCheckBox task = new JCheckBox(userTask);
                     ChecklistPanel.add(task);
-                    System.out.println(userTask);
                     ChecklistPanel.revalidate();
                     ChecklistPanel.repaint();
                }

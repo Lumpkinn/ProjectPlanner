@@ -3,6 +3,7 @@ import javax.swing.*; import javax.swing.filechooser.*; import javax.swing.text.
 import java.util.*; import java.io.File;
 public class TextPanel extends JPanel
 {   
+    //TODO: make sure that everything is organized correctly in the panel, add border to panel, make textbox larger and allow for users to ACTUALLY type in the textbox. 
 private static Color color_of_text = (Color.black);
     //TODO: put the colorchooser in its own class, its too big for the window
     public TextPanel()
@@ -12,7 +13,7 @@ private static Color color_of_text = (Color.black);
         
         //Notepad, and text color
         //!THE JSCROLLPANE DOESN'T SUPPORT TEXT COLOR!!!
-        JTextArea Notes = new JTextArea("Add text here!");
+        JTextArea Notes = new JTextArea("Add text here!", 5,5);
         Notes.setEditable(true);
         JScrollPane NotePad = new JScrollPane(Notes); 
         

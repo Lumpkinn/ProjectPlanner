@@ -1,38 +1,50 @@
 import java.awt.*;
- import javax.swing.*;
-public class PlanningPanel extends JWindow
+import javax.swing.*;
+
+//?maybe add a custom icon?? 
+
+//This class makes the background
+
+public class PlanningPanel extends JPanel
 {       
-     //TODO: Set up a basic window for the GUI.
-     final private Dimension WindowSize = Toolkit.getDefaultToolkit().getScreenSize();
-
-
-     public PlanningPanel()
+     //TODO: Organize everything properly, add in the background, and beautify the gui!
+     final static private Dimension WindowSize = Toolkit.getDefaultToolkit().getScreenSize();
+     public PlanningPanel() 
      {
-          
           //Basic setup for the window, like the size, background, layout manager, and it's title.
-          setLayout(new BoxLayout(getContentPane(), BoxLayout.PAGE_AXIS));
+          setLayout(new FlowLayout());
           setSize(250, WindowSize.width);
-          setAlwaysOnTop(true);
-          //TODO: Use an ImageIcon (https://docs.oracle.com/javase/8/docs/api/javax/swing/ImageIcon.html) to add in a scrolling background (Think something like wii fits background, white, with a grey grid moving diagonally.)
-          //setBackground();
-          //?maybe add a custom icon?? 
-          JLabel Title = new JLabel("Project Planner");
-          add(Title);
-          
+     
           //adding each of the custom panels.
           Checklist todolist = new Checklist();
           SketchPad sketches = new SketchPad();
           TextPanel notes = new TextPanel();
           add(notes);
           add(sketches);
-          add(todolist);          
+          add(todolist);    
      }
      
-     //TODO: Make custom frames that'll allow for users to make checklists, make simple sketch mockups for ideas, type out basic ideas, and store everything in a custom file 
+     private final Image bg = Toolkit.getDefaultToolkit().createImage("assets/Background.gif");
+     @Override
+     protected void paintComponent(Graphics g)
+     {
+          super.paintComponent(g);
+          //*Hypothetically, Adding an imageobserver in place of the null value SHOULD make the background animated. Test that out later.          
+          g.drawImage(bg,0,0,null);
+     }
+
      public static void main(String[] args) 
      {
-          PlanningPanel test = new PlanningPanel(); 
-          test.setVisible(true);
+          JFrame mainwindow = new JFrame();
+          Container mainframe = mainwindow.getContentPane();
+          mainframe.setLayout(new FlowLayout());
+          PlanningPanel test = new PlanningPanel();
+          mainwindow.add(test); 
+          mainwindow.setVisible(true);
+          mainwindow.pack();
+          mainwindow.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+          mainwindow.setSize(250, WindowSize.width);
+          System.out.println("I work");
      }
 
 
