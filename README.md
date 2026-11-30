@@ -1,5 +1,8 @@
 <h1>Project Planner</h1>
 
+<img width="350" height="300" alt="image" src="https://github.com/user-attachments/assets/e5b43dd5-6a45-4f07-981e-866fb2db897e" />
+
+
 <h2>Overview</h2>
 <p> A Application made in java that will help people plan out their ideas.
 Made for Hack Club's Terra.</p>
