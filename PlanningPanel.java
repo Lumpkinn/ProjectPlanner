@@ -12,16 +12,16 @@ public class PlanningPanel extends JPanel
      public PlanningPanel() 
      {
           //Basic setup for the window, like the size, background, layout manager, and it's title.
-          setLayout(new FlowLayout());
-          setSize(250, WindowSize.width);
+          setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
+          setSize(350, WindowSize.width);
      
           //adding each of the custom panels.
           Checklist todolist = new Checklist();
-          SketchPad sketches = new SketchPad();
           TextPanel notes = new TextPanel();
+          SketchPad draw = new SketchPad();
           add(notes);
-          add(sketches);
           add(todolist);    
+          add(draw);
      }
      
      private final Image bg = Toolkit.getDefaultToolkit().createImage("assets/Background.gif");
@@ -34,17 +34,19 @@ public class PlanningPanel extends JPanel
      }
 
      public static void main(String[] args) 
-     {
+     {    
           JFrame mainwindow = new JFrame();
           Container mainframe = mainwindow.getContentPane();
           mainframe.setLayout(new FlowLayout());
           PlanningPanel test = new PlanningPanel();
           mainwindow.add(test); 
+          mainwindow.setSize(350, WindowSize.width);
+          mainwindow.setResizable(false);
           mainwindow.setVisible(true);
-          mainwindow.pack();
+          //mainwindow.pack();
           mainwindow.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-          mainwindow.setSize(250, WindowSize.width);
-          System.out.println("I work");
+          System.out.println("I work"); 
+          
      }
 
 

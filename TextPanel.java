@@ -10,7 +10,8 @@ private static Color color_of_text = (Color.black);
     {
         //Basic setup, like the text input field, and the label for the widget
         JLabel Header = new JLabel("Notepad");
-        
+        setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
+        setBorder(BorderFactory.createLineBorder(Color.black));
         //Notepad, and text color
         //!THE JSCROLLPANE DOESN'T SUPPORT TEXT COLOR!!!
         JTextArea Notes = new JTextArea("Add text here!", 5,5);
@@ -22,10 +23,18 @@ private static Color color_of_text = (Color.black);
         JButton Color = new JButton("Pick text color");
         JButton Load = new JButton("Load Text");
         
+        //For holding the text elements, and the buttons
+        JPanel UIContainer = new JPanel(new FlowLayout());
+        
+        //Yeah this feature is kinda half-baked. I'll need to implement it fully later.
+        //*UIContainer.add(Color);
+
+
+        UIContainer.add(Header);
+        UIContainer.add(Load);
+
         //Adding all of the basic elements to the widget.
-        add(Header);
-        add(Color);
-        add(Load); 
+        add(UIContainer);
         add(NotePad);
         
 

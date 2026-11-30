@@ -1,5 +1,6 @@
-import java.awt.event.*;
+import java.awt.*; import java.awt.event.*;
 import javax.swing.*;
+
 //TODO: Center the title
 public class Checklist extends JPanel
 {
@@ -8,6 +9,7 @@ public class Checklist extends JPanel
      {
           JPanel ChecklistPanel = new JPanel();
           ChecklistPanel.setLayout(new BoxLayout(ChecklistPanel, BoxLayout.PAGE_AXIS));
+          setBorder(BorderFactory.createLineBorder(Color.black));
           //Header for the todo list.
           JLabel todo = new JLabel("TO DO list:");
           ChecklistPanel.add(todo);

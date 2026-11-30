@@ -6,22 +6,28 @@ Made for Hack Club's Terra.</p>
 
 <p>The program itself is meant to help people jot down their ideas, and be able to come back to them later, so they can easily plan out their ideas for a multitude of projects.</p>
 
-
-
 <h3>Features</h3>
 Current features include: 
      <li>
      <ol>Notepad</ol>
-     <ol>Sketchpad</ol>
      <ol>To do list</ol>
      </li>
-Possible ideas for future releases:
+
+<h4>Features that are currently being worked on:</h4>
+<li>
+     <ol> Sketchpad </ol>
+     <ol> Colored text for Notepad</ol>
+     <ol> Loading file types into the notepad</ol>
+</li>
+
+<h5>Possible ideas for future releases:</h5>
 <li>
      <ol>Add in a custom file type to save all of your information!</ol>
      <ol>Custom icons!</ol>
      <ol>Ambient noise/bg noise</ol>
+     <ol>Sticky Notes</ol>
 </li>
 
-<h4>Attributions</h4>
+<h6>Attributions</h6>
 <p> All art made by me</p>
 <p>No AI was used for this project.</p>
