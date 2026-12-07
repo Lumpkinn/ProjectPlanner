@@ -28,6 +28,18 @@ Current features include:
      <ol>Sticky Notes</ol>
 </li>
 
-<h6>Attributions</h6>
+<h6>How to run</h6>
+Initial release of the project.
+
+The project is missing a couple of features, namely the colored text, loading from .txt files, and the sketchpad.
+
+If you have java installed, which you can install here at <https://www.java.com/en/download/>.
+
+To run the .jar file, simply right click on the file, and open with java.
+
+On Linux, simply move to the directory that contains the file, and add java -jar before the file name.
+
+
+<h7>Attributions</h7>
 <p> All art made by me</p>
 <p>No AI was used for this project.</p>

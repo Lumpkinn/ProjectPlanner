@@ -12,16 +12,15 @@ public class PlanningPanel extends JPanel
      public PlanningPanel() 
      {
           //Basic setup for the window, like the size, background, layout manager, and it's title.
-          setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
+          setLayout(new BorderLayout(20,20));
           setSize(350, WindowSize.width);
-     
           //adding each of the custom panels.
           Checklist todolist = new Checklist();
           TextPanel notes = new TextPanel();
           SketchPad draw = new SketchPad();
-          add(notes);
+          add(notes, BorderLayout.NORTH);
           add(todolist);    
-          add(draw);
+          add(draw,BorderLayout.SOUTH);
      }
      
      private final Image bg = Toolkit.getDefaultToolkit().createImage("assets/Background.gif");
@@ -30,24 +29,24 @@ public class PlanningPanel extends JPanel
      {
           super.paintComponent(g);
           //*Hypothetically, Adding an imageobserver in place of the null value SHOULD make the background animated. Test that out later.          
-          g.drawImage(bg,0,0,null);
+          g.drawImage(bg,0,0,null,this);
      }
-
+     
      public static void main(String[] args) 
      {    
-          JFrame mainwindow = new JFrame();
+          //Creating frame and adding in the planning panel
+          JWindow mainwindow = new JWindow();
           Container mainframe = mainwindow.getContentPane();
           mainframe.setLayout(new FlowLayout());
           PlanningPanel test = new PlanningPanel();
           mainwindow.add(test); 
-          mainwindow.setSize(350, WindowSize.width);
-          mainwindow.setResizable(false);
+          mainwindow.setSize(500, WindowSize.width);
+          mainwindow.pack();
+          //Basic frame management
+          //mainwindow.setResizable(false);
           mainwindow.setVisible(true);
-          //mainwindow.pack();
-          mainwindow.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-          System.out.println("I work"); 
+          //mainwindow.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
           
+          //System.out.println(System.getProperty("java.class.path"));    
      }
-
-
 }
