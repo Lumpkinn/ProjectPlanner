@@ -35,7 +35,7 @@ public class PlanningPanel extends JPanel
      public static void main(String[] args) 
      {    
           //Creating frame and adding in the planning panel
-          JWindow mainwindow = new JWindow();
+          JFrame mainwindow = new JFrame();
           Container mainframe = mainwindow.getContentPane();
           mainframe.setLayout(new FlowLayout());
           PlanningPanel test = new PlanningPanel();
@@ -43,9 +43,9 @@ public class PlanningPanel extends JPanel
           mainwindow.setSize(500, WindowSize.width);
           mainwindow.pack();
           //Basic frame management
-          //mainwindow.setResizable(false);
+          mainwindow.setResizable(false);
           mainwindow.setVisible(true);
-          //mainwindow.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+          mainwindow.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
           
           //System.out.println(System.getProperty("java.class.path"));    
      }

@@ -2,9 +2,8 @@ import java.awt.*; import java.awt.event.*;
 import javax.swing.*; import javax.swing.filechooser.*; import javax.swing.text.*;
 import java.util.*; import java.io.File;
 public class TextPanel extends JPanel
-{   
-    //TODO: make sure that everything is organized correctly in the panel, add border to panel, make textbox larger and allow for users to ACTUALLY type in the textbox. 
-private static Color color_of_text = (Color.black);
+{  
+    private static Color color_of_text = (Color.blue);
     //TODO: put the colorchooser in its own class, its too big for the window
     public TextPanel()
     {
@@ -14,6 +13,7 @@ private static Color color_of_text = (Color.black);
         setBorder(BorderFactory.createLineBorder(Color.black));
         //Notepad, and text color
         //!THE JSCROLLPANE DOESN'T SUPPORT TEXT COLOR!!!
+        
         JTextArea Notes = new JTextArea("Add text here!", 5,5);
         Notes.setEditable(true);
         JScrollPane NotePad = new JScrollPane(Notes); 
@@ -27,9 +27,7 @@ private static Color color_of_text = (Color.black);
         JPanel UIContainer = new JPanel(new FlowLayout());
         
         //Yeah this feature is kinda half-baked. I'll need to implement it fully later.
-        //*UIContainer.add(Color);
-
-
+        UIContainer.add(Color);
         UIContainer.add(Header);
         UIContainer.add(Load);
 
@@ -40,13 +38,8 @@ private static Color color_of_text = (Color.black);
 
         //? This handles the colored text. Currently, It's not functional, so I'm commenting it out for now to see if theres anything I can do about it.
         //? Make sure to take another look at this later too, I do still want to add this feature. 
-        /*Handling text attributes
-        NotePad.add(Notes);
-        Style style = Notes.addStyle("Style", null);
-        //! Null pointer exception -> StyleConstants.setForeground(style, null);
-        StyledDocument document = Notes.getStyledDocument();
-        Get custom font
-        */
+        
+        Notes.setEditable(true);
           
         //For loading text from files
         Load.addActionListener((ActionEvent e) -> 
@@ -61,6 +54,7 @@ private static Color color_of_text = (Color.black);
                 while (reader.hasNextLine())
                 {
                     data.concat(reader.nextLine());
+                    System.out.print(data);
                 }
                 Notes.setText(data);
             }
@@ -88,17 +82,14 @@ private static Color color_of_text = (Color.black);
             ColorWindow.add(TextColor); 
             
             //Stores the new color for outside use!
-            TextPanel.color_of_text = TextColor.getColor();
-
+            //TextPanel.
+            color_of_text = TextColor.getColor();
+            System.out.println(color_of_text);
             //Final touches on the window
             ColorWindow.setLocation(300, 100);
             ColorWindow.pack();
             ColorWindow.setVisible(true);
-
-            //*This code is supposed to set the texts color! (Commented out for now, will revisit later.) 
-            //StyleConstants.setForeground(style, color_of_text);
-            //try {document.insertString(document.getLength(), Notes.getText(), style);}
-            //catch(BadLocationException f){}
+            Notes.setForeground(color_of_text);
         });     
         
 
