@@ -1,59 +1,58 @@
-import java.awt.*; import java.awt.event.*;
-import javax.swing.*; import javax.swing.filechooser.*; import javax.swing.text.*;
-import java.util.*; import java.io.File;
+import java.awt.*;
+import java.awt.event.*;
+import java.io.*;
+import java.util.*;
+import javax.swing.*;
+import javax.swing.filechooser.*;
+
+//Todo: handle text wrapping when you load a file
 public class TextPanel extends JPanel
 {  
-    private static Color color_of_text = (Color.blue);
-    //TODO: put the colorchooser in its own class, its too big for the window
+    private static JTextArea Notes = new JTextArea("Add text here!", 5,5);
     public TextPanel()
     {
         //Basic setup, like the text input field, and the label for the widget
         JLabel Header = new JLabel("Notepad");
         setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
         setBorder(BorderFactory.createLineBorder(Color.black));
-        //Notepad, and text color
-        //!THE JSCROLLPANE DOESN'T SUPPORT TEXT COLOR!!!
         
-        JTextArea Notes = new JTextArea("Add text here!", 5,5);
+        //Text input management
+        
         Notes.setEditable(true);
         JScrollPane NotePad = new JScrollPane(Notes); 
         
-
         //JButtons for loading text, and setting color
         JButton Color = new JButton("Pick text color");
         JButton Load = new JButton("Load Text");
-        
+        JButton Save = new JButton("Save to file");
         //For holding the text elements, and the buttons
         JPanel UIContainer = new JPanel(new FlowLayout());
         
-        //Yeah this feature is kinda half-baked. I'll need to implement it fully later.
+        //Adding elements to panel
         UIContainer.add(Color);
         UIContainer.add(Header);
         UIContainer.add(Load);
-
+        UIContainer.add(Save);
         //Adding all of the basic elements to the widget.
         add(UIContainer);
-        add(NotePad);
-        
-
-        //? This handles the colored text. Currently, It's not functional, so I'm commenting it out for now to see if theres anything I can do about it.
-        //? Make sure to take another look at this later too, I do still want to add this feature. 
-        
+        add(NotePad);        
         Notes.setEditable(true);
           
         //For loading text from files
         Load.addActionListener((ActionEvent e) -> 
         {
             JFileChooser Filepick = new JFileChooser();
-            Filepick.addChoosableFileFilter(new FileNameExtensionFilter("Text Files","txt"));
+            FileNameExtensionFilter textfile = new FileNameExtensionFilter("Text Files","txt");
+            Filepick.addChoosableFileFilter(textfile);
             Filepick.showOpenDialog(null);
             File file = Filepick.getSelectedFile();
+            Filepick.setFileFilter(textfile);
             try (Scanner reader = new Scanner(file))
             {
                 String data = "";
                 while (reader.hasNextLine())
                 {
-                    data.concat(reader.nextLine());
+                    data = data + " " + reader.nextLine();
                     System.out.print(data);
                 }
                 Notes.setText(data);
@@ -62,38 +61,65 @@ public class TextPanel extends JPanel
             catch(Exception exception)
             { 
                 System.out.println("An Error has occurred.");
+                System.out.println("There is an issue with loading the file."); 
             }
           });
-
-
+        
         //For custom text color, adds a custom window holding the Colorpicker to set the text color (You should probably have a button to confirm the color. )
         Color.addActionListener((ActionEvent e) -> 
         {
-            
+            //! Add in the ColorPicker!!!!
             //*This code block makes a new window, and show the colorpanel inside of it to let the user pick whatever they want...
-            JFrame ColorWindow = new JFrame("Pick a color");
-            ColorWindow.setUndecorated(false);
-            ColorWindow.setResizable(false);
+            ColorPicker textColor = new ColorPicker();
+            Notes.setForeground(textColor.color_of_text);
             
-            //Creating and adding the elements.
-            JLabel Title = new JLabel("Pick your color!");
-            JColorChooser TextColor = new JColorChooser();
-            ColorWindow.add(Title);
-            ColorWindow.add(TextColor); 
             
-            //Stores the new color for outside use!
-            //TextPanel.
-            color_of_text = TextColor.getColor();
-            System.out.println(color_of_text);
-            //Final touches on the window
-            ColorWindow.setLocation(300, 100);
-            ColorWindow.pack();
-            ColorWindow.setVisible(true);
-            Notes.setForeground(color_of_text);
-        });     
-        
+        });
 
-    
-    
+        //!Fix path issues with the program!!!
+        Save.addActionListener((var e) ->
+        {
+            //*Make new folder, and check if its already been made. once it exists, then add the files to the folder, and make sure that filepicker starts in that folder after its been created*/
+            //!Get the relative path of the program! folder will need to be made in the same directory!
+            File data = new File("Planning Data");
+            if (data.mkdir())
+                {
+                    try{
+                    String fileName = JOptionPane.showInputDialog("What should the file name be?");
+                    //!Make sure to check if the file already exists! 
+                    //!Make sure to get the path!
+                    File userFile = new File(fileName);
+                    FileWriter scribe = new FileWriter(userFile, true);
+                    scribe.write(Notes.getText()); 
+                    
+                    scribe.close();
+                    }
+                    catch (Exception except)
+                    {
+                        JOptionPane.showConfirmDialog(null, "An error has occurred, Exiting program.", "Error", JOptionPane.INFORMATION_MESSAGE);
+                        System.exit(0);
+                    }
+                }
+            else
+                {
+                    System.err.println("The File already exists.");
+                    try{
+                    String fileName = JOptionPane.showInputDialog("What should the file name be?");
+                    //!Make sure to check if the file already exists! 
+                    //!Make sure to get the path!
+                    File userFile = new File(fileName);
+                    FileWriter scribe = new FileWriter(userFile, true);
+                    scribe.write(Notes.getText()); 
+                    
+                    scribe.close();
+                    }
+                    catch (Exception except)
+                    {
+                        JOptionPane.showConfirmDialog(null, "An error has occurred, Exiting program.", "Error", JOptionPane.INFORMATION_MESSAGE);
+                          System.exit(0);
+                    }
+                }
+        });
     }
 }
+
