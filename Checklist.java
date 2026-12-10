@@ -1,7 +1,7 @@
 import java.awt.*; import java.awt.event.*;
 import javax.swing.*;
 
-//TODO: Center the title
+//Todo: Center the title
 public class Checklist extends JPanel
 {
 

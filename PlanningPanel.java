@@ -1,13 +1,12 @@
 import java.awt.*;
 import javax.swing.*;
-import javax.sound.*; import javax.sound.sampled.*;
+//import javax.sound.*; import javax.sound.sampled.*;
 //?maybe add a custom icon?? 
 //!Resize when new item is added to the checklist to avoid stuff getting cut off! 
 //This class makes the background
 
 public class PlanningPanel extends JPanel
 {       
-     //TODO: Organize everything properly, add in the background, and beautify the gui!
      final static private Dimension WindowSize = Toolkit.getDefaultToolkit().getScreenSize();
      public PlanningPanel() 
      {

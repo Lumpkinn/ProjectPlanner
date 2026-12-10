@@ -8,7 +8,7 @@ import javax.swing.filechooser.*;
 //Todo: handle text wrapping when you load a file
 public class TextPanel extends JPanel
 {  
-    private static JTextArea Notes = new JTextArea("Add text here!", 5,5);
+    private final static JTextArea Notes = new JTextArea("Add text here!", 5,5);
     public TextPanel()
     {
         //Basic setup, like the text input field, and the label for the widget
