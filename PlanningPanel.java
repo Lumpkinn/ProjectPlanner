@@ -45,7 +45,7 @@ public class PlanningPanel extends JPanel
           mainwindow.setResizable(false);
           mainwindow.setVisible(true);
           mainwindow.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-          
+          mainwindow.revalidate();
           //System.out.println(System.getProperty("java.class.path"));    
      }
 }

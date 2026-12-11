@@ -1,11 +1,11 @@
-import java.awt.*; import java.awt.event.*;
-import java.io.*; import javax.swing.*;
-
+import java.awt.*;
+ import java.awt.event.*;
+import javax.swing.*;
 
 public class SketchPad extends JPanel
 {
      protected Color BRUSH_COLOR;
-     private Sketch userDraw = new Sketch();
+     private final Sketch userDraw = new Sketch();
      //Constructor
      public SketchPad()
      {
@@ -38,7 +38,9 @@ class Sketch extends JPanel implements MouseListener
     
     setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
     setBorder(BorderFactory.createLineBorder(Color.black));
-    setMaximumSize(new Dimension(200,200));
+    Dimension size = new Dimension(200,200);
+    setMaximumSize(size);
+    System.out.println(size.getWidth());
     JLabel word = new JLabel("test");
     add(word);
     setSize(50,50);
@@ -66,5 +68,30 @@ class Sketch extends JPanel implements MouseListener
      g.setColor(Color.black);
      //Dividing by 2 to center it, as opposed to having it in the top right corner.
      g.fillOval(xpos-brushlength/2, ypos-brushlength/2, brushlength, brushlength);
+    }
+
+    @Override
+    public void mouseClicked(MouseEvent me) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
+    public void mousePressed(MouseEvent me) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
+    public void mouseReleased(MouseEvent me) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
+    public void mouseEntered(MouseEvent me) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
+    public void mouseExited(MouseEvent me) {
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 }

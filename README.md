@@ -20,6 +20,7 @@ Current features include:
 <h4>Features that are currently being worked on:</h4>
 <li>
      <ol> Sketchpad </ol>
+     <ol>Sticky Notes</ol>
 </li>
 
 <h5>Possible ideas for future releases:</h5>
@@ -27,7 +28,6 @@ Current features include:
      <ol>Add in a custom file type to save all of your information!</ol>
      <ol>Custom icons!</ol>
      <ol>Ambient noise/bg noise</ol>
-     <ol>Sticky Notes</ol>
 </li>
 
 <h6>How to run</h6>
