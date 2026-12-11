@@ -1,20 +1,24 @@
 import java.awt.*; import java.awt.event.*;
 import java.io.*; import javax.swing.*;
-import javax.swing.border.BevelBorder;
+
 
 public class SketchPad extends JPanel
 {
+     protected Color BRUSH_COLOR;
      private Sketch userDraw = new Sketch();
-     protected ColorPicker UserColor = new ColorPicker();
      //Constructor
      public SketchPad()
      {
           setSize(50,50);
           setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
           //Smaller Panel for tools.
-          //JPanel Tools = new JPanel();
-          //Tools.add(UserColor);
-          //add(Tools);
+          JPanel Tools = new JPanel();
+          JButton color = new JButton("Color");
+          color.addActionListener((ActionEvent e) -> {ColorPicker PickColor = new ColorPicker();}); //Don't forget to set BRUSH_COLOR to the value from the colorchooser
+          JSlider brushsize = new JSlider(1, 15);
+          Tools.add(brushsize);
+          Tools.add(color);
+          add(Tools);
           JLabel draw = new JLabel("Draw");
           add(draw);
           add(userDraw);
@@ -30,54 +34,29 @@ class Sketch extends JPanel implements MouseListener
     //Class for creating the drawing window
     public Sketch()
     {
-         //Basic design stuff
-         setSize(50,50);
-         setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
-         setBorder(BorderFactory.createLineBorder(Color.black));
-          
-    }
+    //Basic design stuff
+    
+    setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
+    setBorder(BorderFactory.createLineBorder(Color.black));
+    setMaximumSize(new Dimension(200,200));
+    JLabel word = new JLabel("test");
+    add(word);
+    setSize(50,50);
+    addMouseMotionListener(new MouseAdapter()
+    {
     //MouseListener to get the new xpos and ypos.
+    @Override
     public void mouseDragged(MouseEvent me)
     {
          //Setting the new X and Y Positions
          xpos = me.getX();
          ypos = me.getY();
+         System.out.print("yo");
          repaint();
     }
-    //Updating x and y pos so you can just draw dots.
-    @Override
-    public void mouseClicked(MouseEvent me) 
-    {
-          xpos = me.getX();
-          ypos = me.getY();
-          repaint();
-          throw new UnsupportedOperationException("Not supported yet.");
+    });
+    setVisible(true);
     }
-
-    @Override
-    public void mousePressed(MouseEvent me) 
-    {
-          xpos = me.getX();
-          ypos = me.getY();
-          repaint();
-          throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    @Override
-    public void mouseReleased(MouseEvent me) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    @Override
-    public void mouseEntered(MouseEvent me) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    @Override
-    public void mouseExited(MouseEvent me) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
     //Handling the drawing itself.
     @Override
     protected void paintComponent(Graphics g)
