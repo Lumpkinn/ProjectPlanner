@@ -1,6 +1,5 @@
 <h1>Project Planner</h1>
-
-<img width="350" height="300" alt="image" src="https://github.com/user-attachments/assets/e5b43dd5-6a45-4f07-981e-866fb2db897e" />
+<img width="399" height="519" alt="image" src="https://github.com/user-attachments/assets/61501d4f-7fdb-45f3-8277-c2ce36568bf2" />
 
 <h2>Overview</h2>
 <p> A Application made in java that will help people plan out their ideas.
