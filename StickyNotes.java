@@ -2,6 +2,10 @@ import javax.swing.*;
 import java.util.*;
 import java.awt.*;
 import java.awt.event.*;
+
+
+
+
 public class StickyNotes extends JPanel
 {
      //This class is supposed to make a new panel, and prompt the user for which widget the user wants 
@@ -36,6 +40,8 @@ public class StickyNotes extends JPanel
           else if (TypeOfNote.equals("Text Panel") == true){currentVal = Notetypes.TEXTPANEL;}
           else if (TypeOfNote.equals("Sketchpad") == true) {currentVal = Notetypes.SKETCHPAD;}
 
+
+          try {setContentPane(){@Override public void paintComponent(Graphics g){g.drawImage(bg, 0, 0, null);}}}
           //Don't forget to add it to a smaller JPanel!!!
           switch (currentVal)
           {
@@ -55,7 +61,7 @@ public class StickyNotes extends JPanel
                     JFrame Sticky = new JFrame("Sticky Note");
                     Sticky.add(StickySketch);
                }
-               default -> {JOptionPane.showMessageDialog(null, "Please actually tell me what you want to show up on the panel.");}//Add in a JOptionPane to tell them that nothings here.
+               default -> {JOptionPane.showMessageDialog( "What you want to show up on the panel?");}//Add in a JOptionPane to tell them that nothings here.
           }
      }
 }

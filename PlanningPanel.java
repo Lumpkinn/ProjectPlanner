@@ -12,7 +12,7 @@ public class PlanningPanel extends JPanel
      {
           //Basic setup for the window, like the size, background, layout manager, and it's title.
           setLayout(new BorderLayout(20,20));
-          setSize(500, WindowSize.width);
+          setSize(450, WindowSize.width);
           //adding each of the custom panels.
           Checklist todolist = new Checklist();
           TextPanel notes = new TextPanel();
